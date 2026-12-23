@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hollow Maze</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; }
+  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; color: #cfc6b4; font: 16px/1.5 Georgia, serif; text-align: center; background: rgba(0,0,0,.72); padding: 24px; }
+  #overlay[hidden] { display: none; }
+  h1 { margin: 0; font-size: clamp(34px, 7vw, 68px); letter-spacing: .12em; color: #b8241c; text-shadow: 0 0 24px #600; }
+  p { margin: 0; max-width: 560px; }
+  button#desktop { font: 18px Georgia, serif; padding: 12px 28px; background: #17100e; color: #eadfca; border: 1px solid #7a2a22; cursor: pointer; }
+  small { color: #8d8577; }
+  #VRButton { z-index: 2; }
+  #VRButton[hidden], #VRButton[hidden] + a { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="overlay">
+  <h1>THE HOLLOW MAZE</h1>
+  <p>Find 3 keys and reach the door. Something is down here with you. It sees your light and hears you run.</p>
+  <button id="desktop">Play on this computer</button>
+  <small>Computer: W A S D move · mouse or arrow keys look · Shift run · F flashlight<br>
+  VR: left stick move · left grip run · right stick turn · right trigger flashlight<br>
+  In a headset, press “ENTER VR” at the bottom. Use headphones.</small>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
